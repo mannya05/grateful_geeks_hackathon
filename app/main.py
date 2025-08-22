@@ -22,10 +22,6 @@ async def home(request: Request):
 async def main_home(request: Request):
     return templates.TemplateResponse("02_main_home_page.html", {"request": request})
 
-@app.get("/doctor_login", response_class=HTMLResponse)
-async def main_home(request: Request):
-    return templates.TemplateResponse("04_doctor_login.html", {"request": request})
-
 @app.get("/signup_page", response_class=HTMLResponse)
 async def main_home(request: Request):
     return templates.TemplateResponse("05_signup_page.html", {"request": request})
