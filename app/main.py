@@ -14,6 +14,8 @@ app.include_router(patients.router, prefix="/patients", tags=['patients'])
 app.include_router(doctors.router, prefix="/doctors", tags=['doctors'])
 # app.include_router(appointments.router, prefix="/appointments", tags=['appointments'])
 
+
+# common endpoints
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse("01_home_page.html", {"request": request})
@@ -29,3 +31,7 @@ async def main_home(request: Request):
 @app.get("/notification", response_class=HTMLResponse)
 async def main_home(request: Request):
     return templates.TemplateResponse("06_notification.html", {"request": request})
+
+@app.get("/about_us", response_class=HTMLResponse)
+async def main_home(request: Request):
+    return templates.TemplateResponse("07_about_us.html", {"request": request})

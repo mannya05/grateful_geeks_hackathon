@@ -9,3 +9,8 @@ templates = Jinja2Templates(directory="templates")
 @router.get("/login", response_class=HTMLResponse)
 async def main_home(request: Request):
     return templates.TemplateResponse("03_patient_login.html", {"request": request})
+
+# patient dashboard
+@router.get("/dashboard", response_class=HTMLResponse)
+async def patient_dashboard(request: Request):
+    return templates.TemplateResponse("", {"request":request})
