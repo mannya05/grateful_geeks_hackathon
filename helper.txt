@@ -1,0 +1,44 @@
+API backend
+CRUD for patients, doctors, nurses, appointments.
+Authentication (JWT, OAuth2, role-based access).
+Database integration
+PostgreSQL/MongoDB via SQLAlchemy or Motor/asyncpg.
+Schema validation via Pydantic.
+Templates (HTML + CSS)
+Use Jinja2 with FastAPI to render HTML pages with dynamic data.
+Serve static files (CSS, JS, images).
+AI assistant (prescription simplifier)
+Integrate Keras/TensorFlow models or Hugging Face Transformers.
+Provide plain-language prescription generation.
+Async tasks
+Background jobs for email/SMS reminders, reports.
+WebSockets for live appointment updates.
+👉 Basically: you can build the entire backend + simple frontend (HTML/CSS) using FastAPI alone.
+
+
+
+GPT PROMPTS:
+
+
+Folders/files:
+models for ORM models
+schemas for pydantic schemas
+
+
+
+patient json
+[{
+    presc_id:
+    timestamp: 
+    morning_med: 
+    evening_med: 
+    add_notes: 
+    exercises: 
+    diet_suggestion: 
+    patient_img: 
+}]
+
+doctor json
+{
+    doctor_img:
+}
