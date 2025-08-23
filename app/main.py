@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from routers import doctors, patients
-from slowapi import Limiter
+from utils.limiter import limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 import json
@@ -12,10 +12,6 @@ import json
 app = FastAPI(title="CareSync")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory='templates')
-
-# setup limiter
-limiter = Limiter(key_func=get_remote_address)
-app = FastAPI()
 app.state.limiter = limiter
 
 # include routers

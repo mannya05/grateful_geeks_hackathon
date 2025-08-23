@@ -3,8 +3,8 @@ import smtplib
 from fastapi import HTTPException, Request
 import bcrypt
 from sqlalchemy.orm import Session
-from app.models import Patient, Doctor, Appointment
-from app.database import SessionLocal
+from models import Patient, Doctor, Appointment
+from database import SessionLocal
 
 # helper functions
 def generate_otp():

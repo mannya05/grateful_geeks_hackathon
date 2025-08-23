@@ -4,6 +4,7 @@ tech stack: html, css, fastapi for routing, postgresql, python, sqlalchemy(orm m
 <folders>
 app has subfolders routers(appointments.py, doctors.py, patients.py), schemas, static, templates
 schemas has pydantic models: doctor.py, patient.py, nurse.py, nurse_patient_map.py
+utils folder has limiter.py
 other files in app folder: main.py(fastapi app), database.py, models.py(orm models), security.py
 </folders>
 
