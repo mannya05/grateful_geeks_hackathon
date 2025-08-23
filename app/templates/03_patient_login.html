@@ -16,7 +16,7 @@
 			<div class="navbar">
 				<a href="/">Home</a>
 				<a href="/signup_page">Register</a>
-				<a href="/dashboard">Dashboard</a>
+				<a href="{{ patient_id }}/dashboard">Dashboard</a>
 				<a href="/about_us">About us</a>
 			</div>
 			<div class="header-right">
@@ -40,7 +40,7 @@
 
 			<!-- Login Form Section -->
 			<div class="login-section">
-				<form class="login-form" role="form" aria-labelledby="login-heading">
+				<form class="login-form" role="form" aria-labelledby="login-heading" action="/patients/login" method="post">
 					<h1 id="login-heading" class="login-title">Log in</h1>
 
 					<div class="form-group">
