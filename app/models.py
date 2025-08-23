@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Date, Text, DECIMAL, ForeignKey, DateTime, CheckConstraint, func, JSON
+from sqlalchemy import Column, Integer, String, Date, Text, DECIMAL, ForeignKey, DateTime, CheckConstraint
 from sqlalchemy.orm import relationship, declarative_base
 from sqlalchemy.dialects.postgresql import JSONB
 from datetime import date

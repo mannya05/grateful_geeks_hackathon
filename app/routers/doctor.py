@@ -13,7 +13,7 @@ templates = Jinja2Templates(directory="templates")
 async def doctor_login_get(request: Request):
     return templates.TemplateResponse("04_doctor_login.html", {"request": request})
 
-@router.post("/login", response_class=HTMLResponse)
+@router.post("/doctors/login", response_class=HTMLResponse)
 @limiter.limit("10/minute")
 async def doctor_login_post(request: Request, doctor_id:int = Form(...), password: str = Form(...), phone_number:str = Form(...)):
     if verify_password(password, doctor_id, request=request):

@@ -4,9 +4,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from routers import doctors, patients
 from utils.limiter import limiter
-from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
-import json
 
 # setup app
 app = FastAPI(title="CareSync")

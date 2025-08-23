@@ -1,15 +1,16 @@
-GPT PROMPT:
+PROMPT:
 making a project for hospital that monitors rehabilitation patients.
 tech stack: html, css, fastapi for routing, postgresql, python, sqlalchemy(orm models)
+
 <folders>
-app has subfolders routers(appointments.py, doctors.py, patients.py), schemas, static, templates
+app has subfolders routers(appointments.py, doctors.py, patients.py), schemas, static, templates, utils
 schemas has pydantic models: doctor.py, patient.py, nurse.py, nurse_patient_map.py
 utils folder has limiter.py
 other files in app folder: main.py(fastapi app), database.py, models.py(orm models), security.py
 </folders>
 
 <database>
-table name: doctors
+doctors
 	doctor_id bigserial primary key,
 	first_name varchar(50) not null,
 	last_name varchar(50) not null,
@@ -65,28 +66,4 @@ nurse_patient_map
 	start_date date not null default current_date,
 	end_date date,
 	unique(nurse_id, patient_id, shift)
-
 </database>
-
-Folders/files:
-models for ORM models
-schemas for pydantic schemas
-
-
-
-patient json
-[{
-    presc_id:
-    timestamp: 
-    morning_med: 
-    evening_med: 
-    add_notes: 
-    exercises: 
-    diet_suggestion: 
-    patient_img: 
-}]
-
-doctor json
-{
-    doctor_img:
-}
