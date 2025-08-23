@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request, HTTPException, Form
 from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
-from routers import doctor, patient, bot_with_lang
+from routers import doctor, patient
 from utils.limiter import limiter
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
@@ -19,7 +19,6 @@ app.state.limiter = limiter
 # include routers
 app.include_router(patient.router, tags=['patients'])
 app.include_router(doctor.router, tags=['doctors'])
-app.include_router(bot_with_lang.router, tags=['bot_with_lang'])
 
 app.add_middleware(
     CORSMiddleware,
@@ -50,32 +49,29 @@ async def main_home(request: Request):
 async def main_home(request: Request):
     return templates.TemplateResponse("about_us.html", {"request": request})
 
-patients = pd.read_csv("/services/patient_israel.csv")
 
-# Translator
+
+
+
+patients = pd.read_csv("services/patient_israel2.csv")
 translator = Translator()
-
-# Safe translation wrapper
 def safe_translate(text, lang="en"):
     try:
         return translator.translate(text, dest=lang).text
     except Exception as e:
         print(f"[Translation Error] {e}")  # log in terminal
         return text  # fallback to English
-
-# Request body structure
+    
 class ChatRequest(BaseModel):
     message: str
     lang: str
     last_msg_type: str | None = None
     patient_id: str | None = None
-
-# Utility: emergency response
+    
 def emergency_response(lang="en"):
     text = "🚨 Emergency detected! Please call the emergency helpline (108) or contact your doctor immediately."
     return safe_translate(text, lang)
 
-# Utility: appointment info
 def get_full_appointment_info(patient, lang="en"):
     text = (
         f"🗓️ Next Appointment: {patient['next_appointment']} with Dr. {patient['doctor_name']}\n"
@@ -84,30 +80,27 @@ def get_full_appointment_info(patient, lang="en"):
     )
     return safe_translate(text, lang)
 
+@app.get("/help", response_class=HTMLResponse)
+async def get_help_page(request: Request):
+    return templates.TemplateResponse("chat1.html", {"request": request})
+
 # Endpoint: chatbot
 @app.post("/help", response_class=HTMLResponse)
-def chat(req: ChatRequest):
-    print("📩 Raw request:", dict(req))
+async def chat(request: Request, req: ChatRequest):
     user_input = req.message.lower().strip()
     lang = req.lang
     last_msg_type = req.last_msg_type
     patient = None
 
-    # If patient ID provided, lookup in CSV
-    # If patient ID provided, lookup in CSV
-    
+    # patient identification
     if req.patient_id:
         pid = req.patient_id.strip().lower()
-        print("searching for:",pid)
-
-    # Try match by numeric id
         if pid.isdigit():
             pid = int(pid)
             pdata = patients[patients["patient_id"] == pid]
             if not pdata.empty:
                 patient = pdata.iloc[0]
         else:
-        # Try match by full name
             parts = pid.split()
             if len(parts) >= 2:
                 pdata = patients[
@@ -117,34 +110,30 @@ def chat(req: ChatRequest):
                 if not pdata.empty:
                     patient = pdata.iloc[0]        
 
-    # Exit
     if user_input in ["exit", "quit"]:
-        return {"reply": safe_translate("Bye! Take care! 👋", lang), "last_msg_type": None}
+        reply = safe_translate("Bye! Take care! 👋", lang)
+        last_msg_type = None
 
-    # Emergency
-    if "emergency" in user_input:
-        return {"reply": emergency_response(lang), "last_msg_type": None}
+    elif "emergency" in user_input:
+        reply = emergency_response(lang)
+        last_msg_type = None
 
-    # After appointment info
-    if last_msg_type == "appointment_info" and user_input in ["ok", "thanks", "thank you", "fine", "okay"]:
-        return {
-            "reply": safe_translate("Glad to help! Is there anything else I can assist you with?", lang),
-            "last_msg_type": "waiting_help_query"
-        }
+    elif last_msg_type == "appointment_info" and user_input in ["ok", "thanks", "thank you", "fine", "okay"]:
+        reply = safe_translate("Glad to help! Is there anything else I can assist you with?", lang)
+        last_msg_type = "waiting_help_query"
 
-    # If user says "no" after further help query
-    if last_msg_type == "waiting_help_query" and user_input in ["no", "nah", "not now"]:
-        return {"reply": safe_translate("Bye! Take care! 👋", lang), "last_msg_type": None}
+    elif last_msg_type == "waiting_help_query" and user_input in ["no", "nah", "not now"]:
+        reply = safe_translate("Bye! Take care! 👋", lang)
+        last_msg_type = None
 
-    # If patient found, show appointment info
-    if patient is not None:
-        return {"reply": get_full_appointment_info(patient, lang), "last_msg_type": "appointment_info"}
-
-    # Default
-    return {
-        "reply": safe_translate(
-            "🤖 I can only help with emergencies now. Type 'emergency' if needed or 'exit' to leave.",
-            lang
-        ),
+    elif patient is not None:
+        reply = get_full_appointment_info(patient, lang)
+        last_msg_type = "appointment_info"
+    else:
+        reply = safe_translate("🤖 I can only help with emergencies now. Type 'emergency' if needed or 'exit' to leave.",lang)
+        
+    return templates.TemplateResponse("chat1.html", {
+        "request": request,
+        "reply": reply,
         "last_msg_type": last_msg_type
-    }
+    })
