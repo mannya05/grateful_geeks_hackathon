@@ -1,22 +1,3 @@
-API backend
-CRUD for patients, doctors, nurses, appointments.
-Authentication (JWT, OAuth2, role-based access).
-Database integration
-PostgreSQL/MongoDB via SQLAlchemy or Motor/asyncpg.
-Schema validation via Pydantic.
-Templates (HTML + CSS)
-Use Jinja2 with FastAPI to render HTML pages with dynamic data.
-Serve static files (CSS, JS, images).
-AI assistant (prescription simplifier)
-Integrate Keras/TensorFlow models or Hugging Face Transformers.
-Provide plain-language prescription generation.
-Async tasks
-Background jobs for email/SMS reminders, reports.
-WebSockets for live appointment updates.
-👉 Basically: you can build the entire backend + simple frontend (HTML/CSS) using FastAPI alone.
-
-
-
 GPT PROMPT:
 making a project for hospital that monitors rehabilitation patients.
 tech stack: html, css, fastapi for routing, postgresql, python, sqlalchemy(orm models)
@@ -27,7 +8,7 @@ other files in app folder: main.py(fastapi app), database.py, models.py(orm mode
 </folders>
 
 <database>
-doctors
+table name: doctors
 	doctor_id bigserial primary key,
 	first_name varchar(50) not null,
 	last_name varchar(50) not null,
@@ -35,6 +16,7 @@ doctors
 	gender VARCHAR(10) CHECK (gender IN ('M','F','Other')) not null,
 	phone_num varchar(20) unique,
 	email varchar(100) unique,
+	hash_password text not null,
 	department varchar(100) not null,
 	qualification varchar(255) not null,
 	consultation_fee decimal(10,2) not null,
@@ -48,10 +30,11 @@ patients
 	gender varchar(10) check(gender in ('M', 'F', 'Other')) not null,
 	phone_num varchar(20) unique,
 	email varchar(100) unique,
+	hash_password text not null,
 	address varchar(255) not null,
 	blood_group varchar(5),
 	allergies text,
-	my_routine jsonb default [],
+	my_routine jsonb,
 	prim_doctor_id bigint references doctors(doctor_id)
 
 nurses

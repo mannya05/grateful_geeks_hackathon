@@ -1,0 +1,326 @@
+[
+    {
+        "presc_id": "PRX_1",
+        "timestamp": "2025-01-19 11:47:41",
+        "morning_med": "Paracetamol",
+        "evening_med": "Metformin",
+        "add_notes": "Avoid before bedtime",
+        "exercises": "Yoga 20 mins",
+        "diet_suggestion": "High protein diet",
+        "patient_img": "https://example.com/patient_images/X.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Hydration Reminder",
+                    "done": false
+                },
+                {
+                    "task": "Take Medicine",
+                    "done": false
+                },
+                {
+                    "task": "Drink 2L Water",
+                    "done": false
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Check Blood Pressure",
+                    "done": false
+                },
+                {
+                    "task": "Track Symptoms",
+                    "done": false
+                },
+                {
+                    "task": "Doctor Consultation",
+                    "done": false
+                }
+            ]
+        }
+    },
+    {
+        "presc_id": "PRX_2",
+        "timestamp": "2023-11-05 13:36:05",
+        "morning_med": "Paracetamol",
+        "evening_med": "Metoprolol",
+        "add_notes": "Complete full course",
+        "exercises": "Breathing exercises",
+        "diet_suggestion": "Low carb diet",
+        "patient_img": "https://example.com/patient_images/X.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Drink 2L Water",
+                    "done": false
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": false
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": false
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Track Symptoms",
+                    "done": true
+                },
+                {
+                    "task": "Take Medicine",
+                    "done": true
+                },
+                {
+                    "task": "Drink 2L Water",
+                    "done": true
+                }
+            ]
+        }
+    },
+    {
+        "presc_id": "PRX_3",
+        "timestamp": "2023-09-17 18:21:16",
+        "morning_med": "Atorvastatin",
+        "evening_med": "Metformin",
+        "add_notes": "Take with food",
+        "exercises": "Yoga 20 mins",
+        "diet_suggestion": "Balanced diet",
+        "patient_img": "https://example.com/patient_images/X.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Track Symptoms",
+                    "done": true
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": false
+                },
+                {
+                    "task": "Check Blood Pressure",
+                    "done": false
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": false
+                },
+                {
+                    "task": "Doctor Consultation",
+                    "done": false
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": true
+                }
+            ]
+        }
+    }
+]
+
+
+[
+    {
+        "presc_id": "PRY_1",
+        "timestamp": "2025-06-16 01:52:55",
+        "morning_med": "Metoprolol",
+        "evening_med": "Insulin",
+        "add_notes": "Complete full course",
+        "exercises": "Breathing exercises",
+        "diet_suggestion": "High protein diet",
+        "patient_img": "https://example.com/patient_images/Y.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Physiotherapy Exercises",
+                    "done": false
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": true
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": false
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Doctor Consultation",
+                    "done": true
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": true
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": true
+                }
+            ]
+        }
+    },
+    {
+        "presc_id": "PRY_2",
+        "timestamp": "2025-03-02 12:04:36",
+        "morning_med": "Paracetamol",
+        "evening_med": "Paracetamol",
+        "add_notes": "Complete full course",
+        "exercises": "Stretching",
+        "diet_suggestion": "Low carb diet",
+        "patient_img": "https://example.com/patient_images/Y.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Meditation",
+                    "done": false
+                },
+                {
+                    "task": "Meditation",
+                    "done": true
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": true
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Drink 2L Water",
+                    "done": false
+                },
+                {
+                    "task": "Drink 2L Water",
+                    "done": false
+                },
+                {
+                    "task": "Doctor Consultation",
+                    "done": true
+                }
+            ]
+        }
+    },
+    {
+        "presc_id": "PRY_3",
+        "timestamp": "2025-02-26 17:40:26",
+        "morning_med": "Paracetamol",
+        "evening_med": "Atorvastatin",
+        "add_notes": "Store in a cool dry place",
+        "exercises": "Yoga 20 mins",
+        "diet_suggestion": "High protein diet",
+        "patient_img": "https://example.com/patient_images/Y.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Drink 2L Water",
+                    "done": true
+                },
+                {
+                    "task": "Check Blood Pressure",
+                    "done": false
+                },
+                {
+                    "task": "Meditation",
+                    "done": true
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Take Medicine",
+                    "done": false
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": false
+                },
+                {
+                    "task": "Doctor Consultation",
+                    "done": false
+                }
+            ]
+        }
+    },
+    {
+        "presc_id": "PRY_4",
+        "timestamp": "2023-06-11 01:21:23",
+        "morning_med": "Metformin",
+        "evening_med": "Metoprolol",
+        "add_notes": "Store in a cool dry place",
+        "exercises": "Stretching",
+        "diet_suggestion": "Low carb diet",
+        "patient_img": "https://example.com/patient_images/Y.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Check Blood Pressure",
+                    "done": true
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": false
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": true
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Track Symptoms",
+                    "done": true
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": true
+                },
+                {
+                    "task": "Track Symptoms",
+                    "done": true
+                }
+            ]
+        }
+    },
+    {
+        "presc_id": "PRY_5",
+        "timestamp": "2023-01-13 03:38:37",
+        "morning_med": "Insulin",
+        "evening_med": "Metformin",
+        "add_notes": "Take with food",
+        "exercises": "Breathing exercises",
+        "diet_suggestion": "High protein diet",
+        "patient_img": "https://example.com/patient_images/Y.jpg",
+        "routines": {
+            "2023-01-01": [
+                {
+                    "task": "Physiotherapy Exercises",
+                    "done": false
+                },
+                {
+                    "task": "Hydration Reminder",
+                    "done": true
+                },
+                {
+                    "task": "Doctor Consultation",
+                    "done": true
+                }
+            ],
+            "2023-01-02": [
+                {
+                    "task": "Drink 2L Water",
+                    "done": false
+                },
+                {
+                    "task": "Track Symptoms",
+                    "done": false
+                },
+                {
+                    "task": "Eat Healthy Meal",
+                    "done": true
+                }
+            ]
+        }
+    }
+]

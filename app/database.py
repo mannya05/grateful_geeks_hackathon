@@ -1,3 +1,8 @@
 from sqlalchemy import create_engine, text
+from sqlalchemy.orm import sessionmaker
 
-engine = create_engine("postgresql://postgres:IMnj734204@localhost:5432/p_rehab")
+
+DATABASE_URL="postgresql://postgres:IMnj734204@localhost:5432/p_rehab"
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

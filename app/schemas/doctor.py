@@ -10,6 +10,7 @@ class DoctorBase(BaseModel):
     gender: str
     phone_num: Optional[str]
     email: Optional[EmailStr]
+    hash_password: str
     department: str
     qualification: str
     consultation_fee: float

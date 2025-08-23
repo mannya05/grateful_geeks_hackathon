@@ -9,6 +9,7 @@ class PatientBase(BaseModel):
     gender: str
     phone_num: Optional[str]
     email: Optional[EmailStr]
+    hash_password: str
     address: str
     blood_group: Optional[str]
     allergies: Optional[str]
