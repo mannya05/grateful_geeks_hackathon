@@ -1,117 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Medical Notification System</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!-- Header -->
-    <header class="header">
-      <div class="logo">
-        <img src="logo.png" alt="Medical Logo" />
-      </div>
 
-      <div class="navbar">
-        <a href="#">Home</a>
-        <a href="#">Register</a>
-        <a href="#">About Us</a>
-        <a href="#">Help</a>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Notification System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 
-      <div class="header-icons">
-        <div class="icon profile-icon"></div>
-        <div class="icon bell-icon"></div>
-      </div>
-    </header>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="logo.png" alt="Medical Logo" />
+    </div>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Left Section with Characters and Reminders -->
-      <div class="left-section">
-        <!-- Doctor Characters -->
-        <div class="characters">
-          <div class="doctor female-doctor">
-            <img
-              src="female_doctor.png"
-              alt="Female Doctor"
-              class="doctor-img"
-            />
-          </div>
-          <div class="doctor male-doctor">
-            <img
-              src="male_doctor2.png"
-              alt="Male Doctor"
-              class="doctor-img"
-            />
-          </div>
+    <div class="navbar">
+      <a href="#">Home</a>
+      <a href="#">Register</a>
+      <a href="#">About Us</a>
+      <a href="#">Help</a>
+    </div>
+
+    <div class="header-icons">
+      <div class="icon profile-icon"></div>
+      <div class="icon bell-icon"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Left Section with Characters and Reminders -->
+    <div class="left-section">
+      <!-- Doctor Characters -->
+      <div class="characters">
+        <div class="doctor female-doctor">
+          <img src="female_doctor.png" alt="Female Doctor" class="doctor-img" />
         </div>
-
-        <!-- Tagline -->
-        <h1 class="tagline">stay reminded.</h1>
-      </div>
-
-      <!-- Right Side Panel -->
-      <div class="side-panel">
-        <h2 class="panel-title">Updates</h2>
-        <div class="update-items">
-          <div class="update-item">Reminder: Annual Checkup</div>
-          <div class="update-item">New: Telemedicine Available</div>
-          <div class="update-item">Report: Health Trends</div>
-        </div>
-
-        <!-- Summarization Section -->
-        <div class="summarization-section">
-          <h3>Medical Text Summarizer</h3>
-          <p>Paste complex medical text below to get a clear, concise summary:</p>
-          
-          <textarea 
-            id="medical-text" 
-            placeholder="Paste medical report, doctor's notes, or any complex medical information here..."
-            rows="6"
-          ></textarea>
-          
-          <button class="summarize-btn" onclick="summarizeText()">
-            Summarize Medical Text
-          </button>
-          
-          <div id="summary-result" class="summary-box">
-            <p>Your summary will appear here...</p>
-          </div>
-
-          <!-- Configuration Panel -->
-          <div class="config-panel">
-            <h4>API Configuration</h4>
-            <p>Current API URL: <span id="current-api-url">http://localhost:8000/summarize</span></p>
-            <input type="text" id="api-url-input" class="config-input" 
-       placeholder="http://localhost:8001/summarize"
-       value="http://localhost:8001/summarize">
-            <div class="button-group">
-              <button class="save-btn" onclick="saveApiUrl()">Save API URL</button>
-              <button class="test-btn" onclick="testConnection()">Test Connection</button>
-            </div>
-            <div id="connection-status" class="status-message"></div>
-          </div>
-
-          <!-- Instructions Panel -->
-          <div class="instructions">
-            <h4>Setup Instructions</h4>
-            <ol>
-              <li>Start your FastAPI server: <code>python run.py</code></li>
-              <li>Make sure the API URL above is correct</li>
-              <li>Enter medical text and click "Summarize Medical Text"</li>
-              <li>Test connection if you encounter issues</li>
-            </ol>
-          </div>
+        <div class="doctor male-doctor">
+          <img src="male_doctor2.png" alt="Male Doctor" class="doctor-img" />
         </div>
       </div>
-    </main>
 
-    <script src="script.js"></script>
-  </body>
+      <!-- Tagline -->
+      <h1 class="tagline">stay reminded.</h1>
+    </div>
+
+    <!-- Right Side Panel -->
+    <div class="side-panel">
+      <h2 class="panel-title">Updates</h2>
+      <div class="update-items">
+        <div class="update-item">Reminder: Annual Checkup</div>
+        <div class="update-item">New: Telemedicine Available</div>
+        <div class="update-item">Report: Health Trends</div>
+      </div>
+
+      <!-- Summarization Section -->
+      <div class="summarization-section">
+        <h3>Medical Text Summarizer</h3>
+        <p>Paste complex medical text below to get a clear, concise summary:</p>
+
+        <textarea id="medical-text"
+          placeholder="Paste medical report, doctor's notes, or any complex medical information here..."
+          rows="6"></textarea>
+
+        <button class="summarize-btn" onclick="summarizeText()">
+          Summarize Medical Text
+        </button>
+
+        <div id="summary-result" class="summary-box">
+          <p>Your summary will appear here...</p>
+        </div>
+
+        <!-- Configuration Panel -->
+        <div class="config-panel">
+          <h4>API Configuration</h4>
+          <p>Current API URL: <span id="current-api-url">http://localhost:8000/summarize</span></p>
+          <input type="text" id="api-url-input" class="config-input" placeholder="http://localhost:8001/summarize"
+            value="http://localhost:8001/summarize">
+          <div class="button-group">
+            <button class="save-btn" onclick="saveApiUrl()">Save API URL</button>
+            <button class="test-btn" onclick="testConnection()">Test Connection</button>
+          </div>
+          <div id="connection-status" class="status-message"></div>
+        </div>
+
+        <!-- Instructions Panel -->
+        <div class="instructions">
+          <h4>Setup Instructions</h4>
+          <ol>
+            <li>Start your FastAPI server: <code>python run.py</code></li>
+            <li>Make sure the API URL above is correct</li>
+            <li>Enter medical text and click "Summarize Medical Text"</li>
+            <li>Test connection if you encounter issues</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
 </html>

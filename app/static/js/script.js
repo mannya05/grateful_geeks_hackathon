@@ -45,7 +45,7 @@ async function handleChat(userText) {
   // addMsg("Debug", `Raw Request: ${JSON.stringify(payload)}`, "debug");
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/chat", {
+    const response = await fetch("http://127.0.0.1:8000/help", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)

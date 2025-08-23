@@ -53,7 +53,7 @@ async def main_home(request: Request):
 
 
 
-patients = pd.read_csv("services/patient_israel2.csv")
+patients = pd.read_csv("services/patient_israel.csv")
 translator = Translator()
 def safe_translate(text, lang="en"):
     try:
@@ -132,8 +132,8 @@ async def chat(request: Request, req: ChatRequest):
     else:
         reply = safe_translate("🤖 I can only help with emergencies now. Type 'emergency' if needed or 'exit' to leave.",lang)
         
-    return templates.TemplateResponse("chat1.html", {
-        "request": request,
+    response_data = {
         "reply": reply,
         "last_msg_type": last_msg_type
-    })
+    }
+    return JSONResponse(content=response_data)
