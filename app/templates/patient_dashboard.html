@@ -85,15 +85,17 @@
 				</div>
 
 				<!-- Nursing Staff Profile Card -->
+				{% for nurse in nurses %}
 				<div class="profile-card nurse-card">
 					<div class="avatar">
-						<img src="/static/images/faceless_female.jpg" alt="Ms. Sunita" />
+						<img src="{{ nurse.patient_img | default('/static/images/faceless_female.jpg') }}" alt="{{ nurse.nurse_name }}" />
 					</div>
 					<div class="profile-info">
-						<h3 class="name">Ms. Sunita</h3>
-						<p class="role">Nursing Staff</p>
+						<h3 class="name">{{ nurse.nurse_name }}</h3>
+						<p class="role">{{ nurse.department | default('Nursing Staff') }}</p>
 					</div>
 				</div>
+				{% endfor %}
 			</section>
 
 			<!-- Right Section -->

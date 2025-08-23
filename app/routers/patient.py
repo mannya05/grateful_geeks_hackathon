@@ -5,7 +5,7 @@ from utils.limiter import limiter
 from sqlalchemy.orm import Session
 from database import get_db
 from security import verify_password
-from models import Patient, Doctor
+from models import Patient, Doctor, NursePatientMap, Nurse
 
 router = APIRouter()
 templates = Jinja2Templates(directory="templates")
@@ -45,6 +45,17 @@ async def patient_dashboard(request: Request, patient_id:int = Path(...), db:Ses
     else:
         doctor_name = "Unavailable"
         department = "Unavailable"
+        
+    nurse_links = db.query(NursePatientMap).filter(NursePatientMap.patient_id == patient_id).all()
+    nurses = []
+    for link in nurse_links:
+        nurse = db.query(Nurse).filter(Nurse.nurse_id == link.nurse_id).first()
+        if nurse:
+            nurses.append({
+                "nurse_name": f"{nurse.first_name} {nurse.last_name}",
+                "department": nurse.department or "Unavailable"
+            })
+
     
     patient_name = f"{patient_data.first_name} {patient_data.last_name}"
     routine_list = patient_data.my_routine or []
@@ -67,5 +78,6 @@ async def patient_dashboard(request: Request, patient_id:int = Path(...), db:Ses
         "patient_name":patient_name,
         "slots":slots,
         "doctor_name":doctor_name,
-        "department":department
+        "department":department,
+        "nurses":nurses
     })
