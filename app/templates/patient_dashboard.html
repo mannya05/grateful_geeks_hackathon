@@ -55,10 +55,9 @@
 			<img src="/static/images/logo.png" alt="Logo" class="logo-image" />
 			<div class="navbar">
 				<a href="/">Home</a>
-				<a href="#">Register</a>
-				<a href="#">About us</a>
-				<a href="#">Plan</a>
-				<a href="#">Email</a>
+				<a href="/signup_page">Register</a>
+				<a href="/about_us">About us</a>
+				<a href="/help">Help</a>
 			</div>
 			<!-- </div> -->
 
@@ -77,11 +76,11 @@
 				<!-- Doctor Profile Card -->
 				<div class="profile-card doctor-card">
 					<div class="avatar">
-						<img src="/static/images/faceless_male.jpg" alt="Dr. Yash" />
+						<img src="/static/images/faceless_male.jpg" alt="{{doctor_name}}" />
 					</div>
 					<div class="profile-info">
-						<h3 class="name">Dr. Yash</h3>
-						<p class="role">Assistant Physician</p>
+						<h3 class="name">{{doctor_name}}</h3>
+						<p class="role">{{department}}</p>
 					</div>
 				</div>
 
@@ -106,7 +105,7 @@
 					</div>
 					<div class="status-content">
 						<p class="status-question">How are you doing?</p>
-						<h2 class="patient-name">Alex</h2>
+						<h2 class="patient-name">{{patient_name}}</h2>
 						<p class="status-label">Current status:</p>
 						<p class="status-value">Rehabilation</p>
 					</div>
@@ -136,18 +135,17 @@
 
 				<!-- Latest Prescription Card -->
 				<div class="prescription-card">
-					<h3>Lastest Prescription</h3>
+					<h3>Today's Medicines</h3>
 					<div class="prescription-slots">
-						<div class="slot morning">
-							<span class="slot-label">MORNING</span>
+						{% for slot in slots %}
+						<div class="slot {{ slot.tag | lower }}">
+							<span class="slot-label">{{ slot.label }}</span>
+							<span class="med-name">{{ slot.med_name }}</span>
+							{% if slot.taken %}
 							<button class="taken-btn">Taken</button>
+							{% endif %}
 						</div>
-						<div class="slot afternoon">
-							<span class="slot-label">Afternoon</span>
-						</div>
-						<div class="slot dinner">
-							<span class="slot-label">DINNER</span>
-						</div>
+						{% endfor %}
 					</div>
 				</div>
 

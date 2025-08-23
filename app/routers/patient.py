@@ -5,6 +5,7 @@ from utils.limiter import limiter
 from sqlalchemy.orm import Session
 from database import get_db
 from security import verify_password
+from models import Patient, Doctor
 
 router = APIRouter()
 templates = Jinja2Templates(directory="templates")
@@ -32,5 +33,39 @@ async def patient_login_post(request: Request, patient_id:str = Form(...), passw
 # display patient dashboard
 @router.get("/patient/{patient_id}/dashboard", response_class=HTMLResponse)
 @limiter.limit("10/minute")
-async def patient_dashboard(request: Request, patient_id:str = Path(...)):
-    return templates.TemplateResponse("patient_dashboard.html", {"request":request, "patient_id":patient_id})
+async def patient_dashboard(request: Request, patient_id:int = Path(...), db:Session = Depends(get_db)):
+    patient_data = db.query(Patient).filter(Patient.patient_id==patient_id).first()
+    if not patient_data:
+        return templates.TemplateResponse("error_page.html", {"request": request, "message": "Patient not found"})
+    
+    doctor = db.query(Doctor).filter(Doctor.doctor_id==patient_data.prim_doctor_id).first()
+    if doctor:
+        doctor_name=f"Dr. {doctor.first_name}"
+        department = doctor.department
+    else:
+        doctor_name = "Unavailable"
+        department = "Unavailable"
+    
+    patient_name = f"{patient_data.first_name} {patient_data.last_name}"
+    routine_list = patient_data.my_routine or []
+    meds = {"MORNING": None, "EVENING": None}
+    for routine in routine_list:
+        if not meds["MORNING"] and routine.get("morning_med"):
+            meds["MORNING"] = routine["morning_med"]
+        if not meds["EVENING"] and routine.get("evening_med"):
+            meds["EVENING"] = routine["evening_med"]
+
+    slots = []
+    if meds["MORNING"]:
+        slots.append({"label": "MORNING", "med_name": meds["MORNING"]})
+    if meds["EVENING"]:
+        slots.append({"label": "EVENING", "med_name": meds["EVENING"]})
+
+
+    return templates.TemplateResponse("patient_dashboard.html", {
+        "request":request,
+        "patient_name":patient_name,
+        "slots":slots,
+        "doctor_name":doctor_name,
+        "department":department
+    })
